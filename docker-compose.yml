@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  clarisyn:
+    image: nginx:alpine
+    container_name: clarisyn-static
+    restart: unless-stopped
+    ports:
+      - "8085:80"   # Host port 8085 → container port 80
+    volumes:
+      - /mnt/user/appdata/clarisyn:/usr/share/nginx/html:ro
+
