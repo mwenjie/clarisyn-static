@@ -1,0 +1,25 @@
+/* Keep the original theme typography and colours. Add interactivity only. */
+#colophon a.clarisyn-functional-link,
+#main a.clarisyn-functional-link {
+    color: inherit;
+    text-decoration: none;
+}
+#colophon a.clarisyn-functional-link:hover,
+#main a.clarisyn-functional-link:hover {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+#colophon a.clarisyn-functional-link:focus-visible,
+#main a.clarisyn-functional-link:focus-visible,
+#main a.kb-button:focus-visible,
+#masthead a.header-button:focus-visible {
+    outline: 2px solid currentColor !important;
+    outline-offset: 3px;
+    text-decoration: underline;
+}
+/* Leave room for the existing header when following a section link. */
+#data-clarity, #data-engineering, #data-migration,
+#data-analytics-bi, #data-strategy, #methodology {
+    scroll-margin-top: 110px;
+}
