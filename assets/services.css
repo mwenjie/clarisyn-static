@@ -1,0 +1,51 @@
+/* Extend the existing Kadence palette and typography, without redesigning the site. */
+#main .clarisyn-service-card-link {
+    text-decoration: none;
+    color: inherit;
+}
+#main .clarisyn-service-card-more,
+#main .clarisyn-service-inline {
+    color: var(--global-palette1);
+    font-weight: 600;
+    font-size: .9em;
+}
+#main .clarisyn-service-card-link:hover .clarisyn-service-card-more,
+#main .clarisyn-service-inline:hover { text-decoration: underline; }
+#main .clarisyn-service-card-link:focus-visible,
+#main .clarisyn-service-inline:focus-visible,
+#main .clarisyn-service-index a:focus-visible,
+#main .clarisyn-service-cta:focus-visible {
+    outline: 2px solid var(--global-palette1) !important;
+    outline-offset: 5px;
+}
+.clarisyn-service-container { max-width: var(--global-content-width, 1200px); padding: 0 24px; margin: 0 auto; }
+.clarisyn-services-intro { padding: 64px 0; background: var(--global-palette8); }
+.clarisyn-services-eyebrow { color: var(--global-palette1); font-weight: 700; font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 10px; }
+.clarisyn-services-intro h2, .clarisyn-service-detail h2, .clarisyn-service-index h2 { margin: 0 0 20px; }
+.clarisyn-process-steps { display: grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap: 22px; margin: 32px 0 20px; }
+.clarisyn-process-steps > div { border-top: 3px solid var(--global-palette1); padding: 18px 0 0; }
+.clarisyn-process-steps p { margin-top: 9px; }
+.clarisyn-services-note { font-size:.9rem; color: var(--global-palette5); }
+.clarisyn-service-index { padding-block: 45px; }
+.clarisyn-service-index ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 32px; margin: 0; padding-left: 22px; }
+.clarisyn-service-details { border-top:1px solid var(--global-palette7); }
+.clarisyn-service-detail { padding:58px 0; scroll-margin-top:110px; border-bottom:1px solid var(--global-palette7); }
+.clarisyn-service-detail:nth-child(even) { background:var(--global-palette8); }
+.clarisyn-service-lead { font-size:1.1rem; color:var(--global-palette5); margin-bottom:26px; max-width: 800px; }
+.clarisyn-service-columns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; align-items:start; }
+.clarisyn-service-columns h3 { color:var(--global-palette3); margin:0 0 16px; }
+.clarisyn-service-columns h4 { margin:0 0 12px; color:var(--global-palette1); }
+.clarisyn-service-columns ul { margin:0; padding-left:22px; }
+.clarisyn-service-columns li+li { margin-top:10px; }
+.clarisyn-service-outcome { padding:16px 20px; border-left:3px solid var(--global-palette1); background:var(--global-palette7); margin:26px 0; }
+.clarisyn-service-cta { display:inline-flex; gap:14px; align-items:center; }
+.clarisyn-services-final { padding:64px 0; background:var(--global-palette4); color:var(--global-palette9); text-align:center; }
+.clarisyn-services-final h2 { color:var(--global-palette9); margin-top:0; }
+#service-approach { scroll-margin-top:110px; }
+@media(max-width:800px) { .clarisyn-process-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } .clarisyn-service-columns { grid-template-columns:1fr; gap:25px; } .clarisyn-service-index ul {grid-template-columns:1fr;} }
+@media(max-width:480px) { .clarisyn-service-container { padding-inline:18px; } .clarisyn-process-steps {grid-template-columns:1fr;} .clarisyn-service-detail,.clarisyn-services-intro,.clarisyn-services-final {padding:36px 0;} }
+
+/* Business-first content with the existing responsive columns. */
+.clarisyn-service-detail > .clarisyn-service-container > h3 { font-size: 1.4rem; margin: 24px 0 10px; }
+.clarisyn-service-detail .clarisyn-service-columns { margin-top: 26px; }
+.clarisyn-service-detail .clarisyn-service-columns h3 { font-size: 1.4rem; color: var(--global-palette1); }
