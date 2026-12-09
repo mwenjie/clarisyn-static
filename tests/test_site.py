@@ -5,7 +5,7 @@ from urllib.parse import urlsplit, unquote
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGES = [ROOT / f for f in ("index.html", "about/index.html", "contact/index.html", "services/index.html", "author/admin/index.html")]
+PAGES = [ROOT / f for f in ("index.html", "about/index.html", "contact/index.html", "services/index.html", "author/admin/index.html", "industries/index.html")]
 SERVICE_IDS = {"data-engineering", "data-migration", "data-analytics-bi", "data-strategy", "data-governance-security", "tailored-it-solutions"}
 
 class Document(HTMLParser):
@@ -44,6 +44,17 @@ class StaticTests(unittest.TestCase):
         self.assertEqual(len(home.cards),6)
         self.assertTrue(SERVICE_IDS.issubset(service.ids))
         self.assertIn("service-approach",service.ids)
+
+    def test_industry_navigation_and_business_context(self):
+        industry = Document(ROOT / "industries/index.html")
+        self.assertTrue({f"industry-{i}" for i in range(1, 6)}.issubset(industry.ids))
+        for page in PAGES:
+            doc = Document(page)
+            self.assertTrue(any("industries/index.html" in link for link in doc.links) or page == ROOT / "industries/index.html")
+        services = PAGES[3].read_text()
+        self.assertEqual(services.count("<h3>Business challenge</h3>"), 6)
+        self.assertEqual(services.count("<h3>Business accelerators</h3>"), 6)
+        self.assertEqual(services.count("<h3>Technical accelerators</h3>"), 6)
 
     def test_contact_form_is_not_a_wordpress_ajax_form(self):
         contact=Document(PAGES[2])

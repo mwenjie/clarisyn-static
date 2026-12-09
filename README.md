@@ -1,6 +1,6 @@
 # Clarisyn static website
 
-The original Kadence static HTML, CSS and images are retained. The Services page explains the delivery method and provides six service-specific accelerator examples. The Contact page uses a small same-origin Python API rather than WordPress AJAX.
+The original Kadence static HTML, CSS and images are retained. The Services page explains the business-first delivery method across six services, with illustrative energy and utilities scenarios, business and technical accelerators, deliverables and success measures. The Industries page connects electricity value-chain functions to these services. The Contact page uses a small same-origin Python API rather than WordPress AJAX.
 
 ## Contact form deployment (LXC / Docker)
 The existing Nginx container publishes port `8085`; its static content mount is unchanged. The Compose file now also builds a private contact API and mounts a small Nginx configuration that routes `/api/contact` to it. The API does not expose a host port.

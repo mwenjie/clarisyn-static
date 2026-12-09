@@ -44,3 +44,8 @@
 #service-approach { scroll-margin-top:110px; }
 @media(max-width:800px) { .clarisyn-process-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } .clarisyn-service-columns { grid-template-columns:1fr; gap:25px; } .clarisyn-service-index ul {grid-template-columns:1fr;} }
 @media(max-width:480px) { .clarisyn-service-container { padding-inline:18px; } .clarisyn-process-steps {grid-template-columns:1fr;} .clarisyn-service-detail,.clarisyn-services-intro,.clarisyn-services-final {padding:36px 0;} }
+
+/* Business-first content with the existing responsive columns. */
+.clarisyn-service-detail > .clarisyn-service-container > h3 { font-size: 1.4rem; margin: 24px 0 10px; }
+.clarisyn-service-detail .clarisyn-service-columns { margin-top: 26px; }
+.clarisyn-service-detail .clarisyn-service-columns h3 { font-size: 1.4rem; color: var(--global-palette1); }
